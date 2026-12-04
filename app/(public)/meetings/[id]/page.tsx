@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import MeetingDetail from "@/components/MeetingDetail";
+import type { SacramentMeeting } from "@/lib/types";
 
-import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
-import { headers } from 'next/headers';
-import MeetingDetail from '@/components/MeetingDetail';
-import type { SacramentMeeting } from '@/lib/types';
+export const metadata: Metadata = {
+  title: "Meeting Details | Greenville Ward",
+  description:
+    "View sacrament meeting details, including speakers, hymns, and scheduled information for Greenville Ward.",
+};
+
 export default function MeetingPage({
   params,
 }: {
@@ -13,9 +20,7 @@ export default function MeetingPage({
     <main className="space-y-6">
       <Suspense
         fallback={
-          <p className="text-center py-10">
-            Loading meeting details...
-          </p>
+          <p className="py-10 text-center">Loading meeting details...</p>
         }
       >
         <MeetingContent params={params} />
@@ -24,11 +29,7 @@ export default function MeetingPage({
   );
 }
 
-async function MeetingContent({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+async function MeetingContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const meetingId = Number(id);
 
@@ -37,19 +38,16 @@ async function MeetingContent({
   }
 
   const headersList = await headers();
-  const host =
-    headersList.get('x-forwarded-host') ??
-    headersList.get('host');
-  const protocol =
-    headersList.get('x-forwarded-proto') ?? 'http';
+  const host = headersList.get("x-forwarded-host") ?? headersList.get("host");
+  const protocol = headersList.get("x-forwarded-proto") ?? "http";
 
   if (!host) {
-    throw new Error('Unable to determine server host');
+    throw new Error("Unable to determine server host");
   }
 
   const response = await fetch(
     `${protocol}://${host}/api/meetings/${meetingId}`,
-    { cache: 'no-store' }
+    { cache: "no-store" },
   );
 
   if (!response.ok) {
@@ -60,8 +58,6 @@ async function MeetingContent({
 
   return <MeetingDetail meeting={meeting} />;
 }
-
-
 
 /**
 params: recibe el identificador de la URL.

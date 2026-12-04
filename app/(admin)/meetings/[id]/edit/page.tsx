@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import MeetingForm from "@/components/MeetingForm";
 import { updateMeeting } from "@/lib/actions";
 import { getMeetingById } from "@/lib/meetings-db";
+
+export const metadata: Metadata = {
+  title: "Edit Meeting | Greenville Ward",
+  description:
+    "Edit and update sacrament meeting information for Greenville Ward.",
+};
 
 export default function EditMeetingPage({
   params,
@@ -12,7 +19,7 @@ export default function EditMeetingPage({
 }) {
   return (
     <Suspense
-      fallback={<p className="text-center py-10">Loading meeting...</p>}
+      fallback={<p className="py-10 text-center">Loading meeting...</p>}
     >
       <EditMeetingContent params={params} />
     </Suspense>

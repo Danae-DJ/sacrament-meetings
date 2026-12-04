@@ -8,6 +8,7 @@ import {
   updateMeeting as updateMeetingInDb,
   deleteMeeting as deleteMeetingInDb,
 } from "@/lib/meetings-db";
+import { auth } from "@/auth";
 
 export type State = {
   message?: string;
@@ -111,6 +112,12 @@ export async function createMeeting(
   _prevState: State,
   formData: FormData,
 ): Promise<State> {
+  const session = await auth();
+
+  if (!session?.user) {
+    throw new Error("Unauthorized.");
+  }
+
   const validatedFields = MeetingFormSchema.safeParse(getFormValues(formData));
 
   if (!validatedFields.success) {
@@ -139,6 +146,12 @@ export async function updateMeeting(
   _prevState: State,
   formData: FormData,
 ): Promise<State> {
+  const session = await auth();
+
+  if (!session?.user) {
+    throw new Error("Unauthorized.");
+  }
+
   const validatedFields = MeetingFormSchema.safeParse(getFormValues(formData));
 
   if (!validatedFields.success) {
@@ -170,6 +183,12 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(formData: FormData): Promise<void> {
+  const session = await auth();
+
+  if (!session?.user) {
+    throw new Error("Unauthorized.");
+  }
+
   const id = Number(formData.get("id"));
 
   if (!Number.isInteger(id) || id <= 0) {

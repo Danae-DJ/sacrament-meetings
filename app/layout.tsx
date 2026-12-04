@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
@@ -16,9 +16,33 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner | Greenville Ward",
+  metadataBase: new URL(
+    "https://sacrament-meetings-git-main-danae-development.vercel.app",
+  ),
+
+  title: {
+    default: "Sacrament Meeting Planner | Greenville Ward",
+    template: "%s | Greenville Ward",
+  },
+
   description:
     "Organize and explore sacrament meeting agendas, speakers, hymns, and meeting details for Greenville Ward.",
+
+  openGraph: {
+    title: "Sacrament Meeting Planner | Greenville Ward",
+    description:
+      "Organize and explore sacrament meeting agendas, speakers, hymns, and meeting details for Greenville Ward.",
+    siteName: "Sacrament Meeting Planner",
+    locale: "en_US",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Sacrament Meeting Planner | Greenville Ward",
+    description:
+      "Organize and explore sacrament meeting agendas, speakers, hymns, and meeting details for Greenville Ward.",
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +52,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <Suspense fallback={null}>
           <Header />
         </Suspense>
